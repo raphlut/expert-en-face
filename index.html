@@ -189,6 +189,7 @@ svg{display:block}
 /* Fin */
 .fiche{background:var(--fond-doux);border-radius:var(--rayon-surface);padding:18px 22px;margin-bottom:14px}
 .fiche h2{font-size:1.05em;margin-bottom:10px}
+.fiche-intro{font-size:.85em;color:var(--encre-douce);margin:-4px 0 12px}
 .fiche dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:.88em}
 .fiche dt{font-weight:600;color:var(--structure)}
 .fiche dd{margin:0}
@@ -535,7 +536,7 @@ function accueil() {
       el("button", { class: "manche-choix", type: "button", onclick: presenter0 }, svg("julien"),
         el("div", {}, el("strong", { text: "Manche 0 · Vos experts" }), el("span", { text: "Quatre profils d'experts. Votez pour celui que vous croisez le plus : la manche 2 commencera par lui." }))),
       el("button", { class: "manche-choix", type: "button", onclick: () => presenter(1) }, svg("bruno"),
-        el("div", {}, el("strong", { text: "Manche 1 · Cadrer" }), el("span", { text: "Bruno a un quart d'heure. Remplissez la fiche de cadrage avant qu'il perde patience." }))),
+        el("div", {}, el("strong", { text: "Manche 1 · Cadrer" }), el("span", { text: "Bruno a un quart d'heure. Obtenez ce qu'il faut savoir avant qu'il perde patience." }))),
       el("button", { class: "manche-choix", type: "button", onclick: () => presenter(2) }, svg("sylvie"),
         el("div", {}, el("strong", { text: "Manche 2 · Faire formuler" }), el("span", { text: "Huit experts qui ne se livrent pas. Récoltez une pépite par expert qui se met à raconter." }))))));
 }
@@ -553,7 +554,7 @@ function presenter(m) {
     texte = el("div", {},
       el("div", { class: "nom", text: "Bruno Lefèvre" }), el("div", { class: "metier", text: "Chef d'atelier d'emboutissage" }),
       el("p", { class: "txt", text: "Il vous a demandé un rendez-vous pour une formation. Il a un quart d'heure entre deux réunions." }),
-      el("p", { class: "txt", text: "Chaque question à côté entame sa patience. Si elle tombe à zéro, il part et votre fiche de cadrage reste à moitié vide." }));
+      el("p", { class: "txt", text: "Chaque question à côté entame sa patience. Si elle tombe à zéro, il part avant de vous avoir tout dit." }));
   } else {
     gauche = el("div", { class: "troupe" }); MANCHE2.tours.forEach(t => gauche.append(svg(t.expert.perso)));
     texte = el("div", {},
@@ -690,7 +691,7 @@ function feedback(i) {
   }
   const etat = {
     juste: manche.num === 1 ? p + " vous donne ce qu'il vous fallait." : p + " se met à raconter.",
-    partiel: p + " vous apprend quelque chose, mais pas ce qui manque à votre fiche.",
+    partiel: p + " vous apprend quelque chose, mais pas encore ce qu'il vous faut pour avancer.",
     faux: manche.num === 1 ? "Cette question ne vous avance pas." : p + " ne se livre pas."
   }[v];
 
@@ -698,7 +699,7 @@ function feedback(i) {
   const suite = () => { resultats[numTour] = { ok: v === "juste", essais: essais.length }; essais = []; if (parti || numTour === manche.tours.length - 1) bilan(); else { numTour++; parole(); } };
   if (v === "juste") {
     echap = manche.num === 1
-      ? el("div", {}, "Sur votre fiche, case « " + MANCHE1.cases[t.remplit] + " » :", el("span", { class: "detail", text: t.texte }))
+      ? el("div", {}, "Ce que vous savez maintenant :", el("span", { class: "detail", text: t.texte }))
       : el("div", {}, "Votre pépite pour le module :", el("span", { class: "detail", text: t.pepite }));
     boutons.push(el("button", { class: "btn", type: "button", text: numTour === manche.tours.length - 1 ? "Voir le bilan" : "Question suivante", onclick: suite }));
   } else if (parti) {
@@ -742,11 +743,11 @@ function bilan() {
   let etat, expl, echap, visage;
   if (manche.num === 1) {
     visage = svg("bruno", parti ? "fache" : ok >= 4 ? "content" : "neutre");
-    etat = (parti ? "Bruno est parti avant la fin. " : "") + "Votre fiche de cadrage compte " + ok + (ok > 1 ? " cases" : " case") + " sur 5.";
+    etat = (parti ? "Bruno est parti avant la fin. " : "") + "Bruno vous a donné " + ok + (ok > 1 ? " informations" : " information") + " sur les 5 qu'il vous fallait.";
     expl = ok === 5
-      ? "Vous savez quel problème le module doit régler, et vous avez un rendez-vous pour voir le geste. " + (premier === 5 ? "Vous avez tout trouvé du premier coup." : premier === 0 ? "Aucune case trouvée du premier coup : l'échange a servi." : "Vous en avez trouvé " + premier + " du premier coup.")
-      : "Chaque case vide est une question que Bruno n'a pas entendue. Tant qu'elle reste sans réponse, vous construisez le module à l'aveugle.";
-    echap = "Après l'entretien, envoyez à l'expert le jour même un message court : le problème, l'objectif, qui jugera, vos alertes. Pour préparer l'entretien, la fiche vierge est à l'écran suivant.";
+      ? "Vous savez quel problème le module doit régler, et vous avez un rendez-vous pour voir le geste. " + (premier === 5 ? "Vous avez tout trouvé du premier coup." : premier === 0 ? "Aucune trouvée du premier coup : l'échange a servi." : "Vous en avez trouvé " + premier + " du premier coup.")
+      : "Chaque information manquante est une question que Bruno n'a pas entendue. Tant qu'elle reste sans réponse, vous construisez le module à l'aveugle.";
+    echap = "L'écran suivant range ces informations dans un outil à réutiliser avec vos propres experts : la fiche de cadrage.";
   } else {
     visage = el("div", { class: "troupe" }); MANCHE2.tours.forEach((t, k) => visage.append(svg(t.expert.perso, resultats[k] && resultats[k].ok ? "raconte" : "ferme")));
     etat = ok + (ok > 1 ? " experts sur 8 se sont mis" : " expert sur 8 s'est mis") + " à raconter" + (premier ? ", dont " + premier + " du premier coup." : ".");
@@ -756,7 +757,7 @@ function bilan() {
   const blocs = el("div", { class: "mot" }, el("h1", { text: etat }), el("p", { class: "expl", text: expl }), el("div", { class: "rebond juste" }, echap));
   montrer(el("span", { class: "temps", text: "Bilan de la manche" }),
     el("div", { class: "fb" }, el("div", { class: "grand" }, visage), el("div", {}, blocs,
-      el("div", { class: "actions" }, el("button", { class: "btn", type: "button", text: manche.num === 1 ? "Voir votre fiche" : "Voir votre récolte", onclick: emporter })))));
+      el("div", { class: "actions" }, el("button", { class: "btn", type: "button", text: manche.num === 1 ? "Voir la fiche de cadrage" : "Voir votre récolte", onclick: emporter })))));
   annoncer("Bilan : " + etat);
 }
 
@@ -770,7 +771,7 @@ function emporter() {
     });
     const rempli = k => { const tour = MANCHE1.tours.findIndex(t => t.remplit === k); return resultats[tour] && resultats[tour].ok; };
     montrer(el("div", { class: "deux" },
-      el("div", { class: "fiche" }, el("h2", { text: "Votre fiche de cadrage" }), dl),
+      el("div", { class: "fiche" }, el("h2", { text: "Votre fiche de cadrage" }), el("p", { class: "fiche-intro", text: "Les cinq choses à savoir avant de construire une formation. Ce que Bruno vous a dit s'y range ; une case vide est une question à lui poser." }), dl),
       el("div", { class: "fiche" }, el("h2", { text: "Le message à envoyer à Bruno le jour même" }),
         el("dl", {},
           el("dt", { text: "Le problème" }), el("dd", { text: rempli(0) ? MANCHE1.tours[0].texte : "À demander à Bruno." }),
