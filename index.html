@@ -72,7 +72,7 @@ svg{display:block}
 .mode{display:inline-flex;gap:4px;padding:4px;border-radius:var(--rayon-controle);background:var(--fond-doux);margin-bottom:18px}
 .mode button{border:0;border-radius:var(--rayon-controle);padding:8px 20px;background:transparent;color:var(--structure);font-weight:600}
 .mode button[aria-pressed="true"]{background:var(--structure);color:#fff}
-.manches{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:880px;margin:0 auto;text-align:left}
+.manches{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1120px;margin:0 auto;text-align:left}
 .manche-choix{border:0;border-radius:var(--rayon-surface);padding:16px 20px;background:var(--fond-accent);display:flex;gap:16px;align-items:center;text-align:left}
 .manche-choix:hover{background:color-mix(in srgb,var(--fond-accent) 65%,var(--accent))}
 .manche-choix svg{flex:none;width:72px;height:72px}
@@ -134,6 +134,29 @@ svg{display:block}
 .echange div{background:var(--fond-accent);border-radius:var(--rayon-surface);padding:14px 18px;font-size:.95em}
 .echange b{display:block;color:var(--structure);font-size:1.6em;line-height:1}
 
+/* Manche 0 : les profils */
+.tete0{margin-bottom:18px}
+.tete0 h1{font-size:1.4em}
+.tete0 .dit{color:var(--encre-douce);font-style:italic}
+.profils{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.profil{display:flex;gap:16px;align-items:flex-start;text-align:left;width:100%;border:2px solid var(--bord-controle);background:var(--fond);color:var(--encre);border-radius:var(--rayon-surface);padding:16px 20px;font-size:1em;transition:background .2s,border-color .2s}
+.profil .lettre{flex:none;width:44px;height:44px;border-radius:50%;background:var(--structure);color:#fff;display:grid;place-items:center;font-weight:700;font-size:1.05em}
+.profil.choisissable:hover{background:var(--fond-accent);border-color:var(--structure)}
+.profil:not(.choisissable){cursor:default}
+.pf-corps{flex:1;min-width:0;display:block}
+.pf-tete{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.pf-tete strong{color:var(--structure);font-size:1.15em;line-height:1.2}
+.duo-pp{display:flex;flex:none}
+.duo-pp .pp{width:52px;height:52px;box-shadow:0 0 0 2px var(--fond)}
+.duo-pp .pp + .pp{margin-left:-10px}
+.duo-pp .pp svg{width:100%;height:100%}
+.pf-trait{display:block;font-size:.92em}
+.profils.compact .profil{padding:10px 16px;align-items:center}
+.profils.compact .pf-tete{margin-bottom:0}
+.profils.compact .duo-pp .pp{width:40px;height:40px}
+.profils.compact .jauge-vote{margin-top:4px}
+.pf-cit{display:block;margin-top:6px;font-size:.85em;font-style:italic;color:var(--encre-douce)}
+
 /* Feedback 3E */
 .fb{display:grid;grid-template-columns:minmax(160px,220px) 1fr;gap:36px;align-items:start}
 .fb .grand svg{width:100%;height:auto}
@@ -180,7 +203,7 @@ svg{display:block}
 .recap th{color:var(--structure)}
 
 @media (max-width:900px){
-  .duo,.fb,.manches,.deux,.liste-pep{grid-template-columns:1fr}
+  .duo,.fb,.manches,.deux,.liste-pep,.profils{grid-template-columns:1fr}
   .duo{min-height:0;gap:20px}
   .duo .grand,.fb .grand{max-width:180px}
   .echange{grid-template-columns:1fr}
@@ -377,7 +400,7 @@ const Salle = {
   etat(v) { return this.api.maj("salles/" + this.code + "/etat", v); },
   lienParticipant() { return location.origin + location.pathname + "?salle=" + this.code; },
   ecouterPresents(cb) { return this.api.ecouter("salles/" + this.code + "/presents", v => cb(v ? Object.keys(v).length : 0)); },
-  ecouterVotes(voteId, cb) { return this.api.ecouter("salles/" + this.code + "/votes/" + voteId, v => { const n = [0, 0, 0]; Object.values(v || {}).forEach(i => n[i]++); cb(n); }); }
+  ecouterVotes(voteId, cb) { return this.api.ecouter("salles/" + this.code + "/votes/" + voteId, v => { const n = [0, 0, 0, 0]; Object.values(v || {}).forEach(i => n[i]++); cb(n); }); }
 };
 
 /* Simulateur : mêmes appels, en mémoire, pour tester sans Firebase (activerSimulation() dans la console) */
@@ -416,18 +439,19 @@ async function participant(code) {
     if (!e) { zone.replaceChildren(el("p", { class: "tel-msg", text: "Cette salle n'existe pas ou elle est fermée. Vérifiez le code avec votre formateur." })); return; }
     if (e.voteId !== voteEnCours) { voteEnCours = e.voteId; monVote = null; }
     if (e.phase !== "vote") {
-      zone.replaceChildren(el("p", { class: "tel-msg", text: "Regardez l'écran partagé." }), monVote !== null ? el("p", { class: "tel-note", text: "Votre vote : " + LETTRES[monVote] }) : null);
+      zone.replaceChildren(...[el("p", { class: "tel-msg", text: "Regardez l'écran partagé." }), monVote !== null ? el("p", { class: "tel-note", text: "Votre vote : " + LETTRES[monVote] }) : null].filter(Boolean));
       return;
     }
     const bloquees = String(e.bloquees || "").split(",").filter(Boolean).map(Number);
     const boutons = el("div", { class: "tel-boutons" });
-    LETTRES.forEach((L, i) => {
+    const nb = e.nb || 3;
+    LETTRES.slice(0, nb).forEach((L, i) => {
       const b = el("button", { type: "button", class: "tel-lettre", text: L, "aria-pressed": String(monVote === i),
         onclick: () => { monVote = i; Salle.api.ecrire(moi + "/votes/" + voteEnCours + "/" + Salle.uid, i); boutons.querySelectorAll("button").forEach((x, k) => x.setAttribute("aria-pressed", String(k === i))); $(".tel-note", zone).textContent = "Vote envoyé : " + L + ". Vous pouvez changer d'avis tant que les votes ne sont pas révélés."; } });
       b.disabled = bloquees.includes(i);
       boutons.append(b);
     });
-    zone.replaceChildren(el("p", { class: "tel-msg", text: "Votez : A, B ou C ?" }), boutons, el("p", { class: "tel-note", text: monVote !== null ? "Vote envoyé : " + LETTRES[monVote] + "." : "Lisez les réponses sur l'écran partagé." }));
+    zone.replaceChildren(el("p", { class: "tel-msg", text: nb === 4 ? "Votez : A, B, C ou D ?" : "Votez : A, B ou C ?" }), boutons, el("p", { class: "tel-note", text: monVote !== null ? "Vote envoyé : " + LETTRES[monVote] + "." : "Lisez les choix sur l'écran partagé." }));
   });
   await Salle.api.ecrire(moi + "/presents/" + Salle.uid, true);
   Salle.api.aLaDeconnexion(moi + "/presents/" + Salle.uid);
@@ -441,8 +465,19 @@ const PISTES1 = [
   "Pensez à ce que vous ne trouverez dans aucun document."
 ];
 
+/* Manche 0 : les quatre profils d'experts, votés par le groupe. Les experts de chaque profil viennent de MANCHE2 (champ type). */
+const PROFILS = [
+  { type: "cours", titre: "Le prof", trait: "Il reprend tout depuis la théorie. Au bout d'une heure, vous avez un cours et toujours aucun exemple de son travail.", cit: "Il faut d'abord comprendre le modèle DAR." },
+  { type: "procedure", titre: "Le gardien du classeur", trait: "Il vous renvoie au document officiel. Les raccourcis que l'équipe prend chaque jour, il les garde pour lui.", cit: "Tout est dans le mode opératoire." },
+  { type: "depend", titre: "Le « ça se sent »", trait: "Il fait le geste sans y penser. Quand vous lui demandez comment, il répond « ça dépend ».", cit: "La pâte est prête quand elle est prête." },
+  { type: "sigles", titre: "Le roi des sigles", trait: "Il vous parle comme à un collègue de vingt ans de maison. Un nouveau décroche dès la deuxième phrase.", cit: "On lettre le 401 et on justifie le 471." }
+];
+const MANCHE0 = { titre: "Manche 0 · Vos experts", tours: [null] };
+const ORDRE2 = MANCHE2.tours.slice();
+let suiteSalle = null, profilsVotes = null;
+
 /* ---------- État ---------- */
-const LETTRES = ["A", "B", "C"];
+const LETTRES = ["A", "B", "C", "D"];
 const PATIENCE = { 2: 10, 1: -15, 0: -25 };
 let groupe = true, tel = false;
 let manche = null, numTour = 0, essais = [], patience = 100, parti = false, resultats = [];
@@ -497,6 +532,8 @@ function accueil() {
     el("p", { class: "chapeau", text: "Neuf experts vont vous parler. Ensemble, trouvez à chaque fois la question qui les fait raconter leur travail." }),
     galerie, mode,
     el("div", { class: "manches" },
+      el("button", { class: "manche-choix", type: "button", onclick: presenter0 }, svg("julien"),
+        el("div", {}, el("strong", { text: "Manche 0 · Vos experts" }), el("span", { text: "Quatre profils d'experts. Votez pour celui que vous croisez le plus : la manche 2 commencera par lui." }))),
       el("button", { class: "manche-choix", type: "button", onclick: () => presenter(1) }, svg("bruno"),
         el("div", {}, el("strong", { text: "Manche 1 · Cadrer" }), el("span", { text: "Bruno a un quart d'heure. Remplissez la fiche de cadrage avant qu'il perde patience." }))),
       el("button", { class: "manche-choix", type: "button", onclick: () => presenter(2) }, svg("sylvie"),
@@ -524,9 +561,10 @@ function presenter(m) {
       el("p", { class: "txt", text: "Certains font un cours, d'autres récitent la procédure, répondent « ça dépend » ou parlent en sigles." }),
       el("p", { class: "txt", text: "Trouvez la relance qui les fait raconter. Chaque expert qui raconte vous laisse une pépite pour votre module." }));
   }
+  if (m === 2 && profilsVotes) texte.append(el("p", { class: "txt", text: "Vous commencez par les experts que vous croisez le plus souvent." }));
   if (tel) texte.append(el("p", { class: "txt", text: "À chaque question, chacun vote sur son téléphone. Si les votes sont partagés, vous échangez, puis vous revotez." }));
   else if (groupe) texte.append(el("p", { class: "txt", text: "À chaque question : à trois, tout le monde vote dans le chat. Si les votes sont partagés, vous échangez jusqu'à vous mettre d'accord." }));
-  texte.append(el("div", { class: "actions" }, el("button", { class: "btn", type: "button", text: "Commencer", onclick: () => { essais = []; if (tel && !Salle.code) ecranSalle(); else parole(); } })));
+  texte.append(el("div", { class: "actions" }, el("button", { class: "btn", type: "button", text: "Commencer", onclick: () => { essais = []; if (tel && !Salle.code) { suiteSalle = parole; ecranSalle(); } else parole(); } })));
   montrer(el("div", { class: "duo" }, gauche, texte));
 }
 
@@ -801,14 +839,14 @@ async function ecranSalle() {
     el("p", { class: "txt", text: "Le code de la salle :" }),
     el("p", { class: "code", text: Salle.code }),
     presents,
-    el("div", { class: "actions" }, el("button", { class: "btn", type: "button", text: "Tout le monde est là", onclick: () => { stopEcoute(); parole(); } })));
+    el("div", { class: "actions" }, el("button", { class: "btn", type: "button", text: "Tout le monde est là", onclick: () => { stopEcoute(); const s = suiteSalle || parole; suiteSalle = null; s(); } })));
   stopEcoute();
   arreterEcoute = Salle.ecouterPresents(n => presents.textContent = n + (n > 1 ? " participants connectés" : " participant connecté"));
 }
 function voteTel() {
   const t = manche.tours[numTour], ex = expertDu(t);
   const voteId = manche.num + "-" + numTour + "-" + Date.now().toString(36);
-  Salle.etat({ phase: "vote", voteId, bloquees: essais.join(",") });
+  Salle.etat({ phase: "vote", voteId, bloquees: essais.join(","), nb: 3 });
   const compte = el("p", { text: "0 vote reçu" });
   let derniers = [0, 0, 0], presents = 0;
   const maj = () => { const n = derniers.reduce((a, b) => a + b, 0); compte.textContent = n + (n > 1 ? " votes reçus" : " vote reçu") + (presents ? " sur " + presents + (presents > 1 ? " participants" : " participant") : ""); };
@@ -835,6 +873,99 @@ function revelerVotes(n) {
   const i = lettres[0];
   montrer(el("span", { class: "temps", text: "Temps 1 · Le vote" }), teteVote(t, ex, "Tout le monde est d'accord"), listeOptions(t, false, n),
     el("div", { class: "actions" }, el("button", { class: "btn", type: "button", text: "Voir la réponse de " + prenom(ex), onclick: () => reponse(i) })));
+}
+
+/* ---------- Manche 0 : vos experts ---------- */
+const listeEt = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " et " + a[a.length - 1];
+function presenter0() {
+  manche = MANCHE0; manche.num = 0; numTour = 0; resultats = [];
+  $("#btnAccueil").hidden = false;
+  $("#barreTitre").textContent = MANCHE0.titre;
+  etapes(-1);
+  const gauche = el("div", { class: "troupe" }); ORDRE2.forEach(t => gauche.append(svg(t.expert.perso)));
+  const texte = el("div", {},
+    el("div", { class: "nom", text: "Vos experts" }), el("div", { class: "metier", text: "Quatre profils, un vote" }),
+    el("p", { class: "txt", text: "Dans ce jeu, les experts qui ne se livrent pas ont quatre profils." }),
+    el("p", { class: "txt", text: "Votez pour celui que vous croisez le plus souvent dans votre travail. La manche 2 commencera par ses experts." }));
+  if (tel) texte.append(el("p", { class: "txt", text: "Chacun vote sur son téléphone." }));
+  else if (groupe) texte.append(el("p", { class: "txt", text: "Chacun écrit sa lettre dans le chat, puis l'animateur clique celle qui a le plus de voix." }));
+  texte.append(el("div", { class: "actions" }, el("button", { class: "btn", type: "button", text: "Commencer", onclick: () => { if (tel && !Salle.code) { suiteSalle = vote0; ecranSalle(); } else vote0(); } })));
+  montrer(el("div", { class: "duo" }, gauche, texte));
+}
+function cartesProfils(choisir, comptes, compact) {
+  const total = comptes ? comptes.reduce((a, b) => a + b, 0) : 0;
+  const g = el("div", { class: "profils" + (compact ? " compact" : "") });
+  PROFILS.forEach((p, i) => {
+    const experts = ORDRE2.filter(t => t.type === p.type);
+    const b = el("button", { class: "profil" + (choisir ? " choisissable" : ""), type: "button" },
+      el("span", { class: "lettre", text: LETTRES[i], "aria-hidden": "true" }),
+      el("span", { class: "pf-corps" },
+        el("span", { class: "pf-tete" }, el("strong", { text: p.titre }), el("span", { class: "duo-pp", "aria-hidden": "true", html: experts.map(t => portrait(PERSOS[t.expert.perso], "neutre")).join("") })),
+        compact ? null : el("span", { class: "pf-trait", text: p.trait }),
+        compact ? null : el("span", { class: "pf-cit", text: "« " + p.cit + " »" }),
+        comptes ? el("span", { class: "jauge-vote" }, el("span", { class: "rempli", style: "width:" + (total ? Math.round(comptes[i] / total * 100) : 0) + "%" }), el("span", { class: "nb", text: comptes[i] + (comptes[i] > 1 ? " votes" : " vote") })) : null));
+    b.setAttribute("aria-label", LETTRES[i] + " : " + p.titre + ". " + p.trait);
+    if (!choisir) b.disabled = true; else b.addEventListener("click", () => resultat0(PROFILS.map((_, k) => k === i ? 1 : 0), false));
+    g.append(b);
+  });
+  return g;
+}
+function tete0() {
+  return el("div", { class: "tete0" }, el("h1", { text: "Lequel croisez-vous le plus souvent ?" }), el("p", { class: "dit", text: "Pensez aux experts avec qui vous avez déjà travaillé." }));
+}
+function vote0() {
+  etapes(0);
+  if (!groupe) { montrer(tete0(), cartesProfils(true)); return; }
+  if (tel) { voteTel0(); return; }
+  montrer(el("span", { class: "temps", text: "Le vote" }), tete0(), cartesProfils(true),
+    el("div", { class: "consigne" }, el("p", { text: "Chacun écrit dans le chat la lettre de son choix. Cliquez ensuite celle qui a le plus de voix." })));
+}
+function voteTel0() {
+  const voteId = "0-" + Date.now().toString(36);
+  Salle.etat({ phase: "vote", voteId, bloquees: "", nb: 4 });
+  const compte = el("p", { text: "0 vote reçu" });
+  let derniers = [0, 0, 0, 0], presents = 0;
+  const maj = () => { const n = derniers.reduce((a, b) => a + b, 0); compte.textContent = n + (n > 1 ? " votes reçus" : " vote reçu") + (presents ? " sur " + presents + (presents > 1 ? " participants" : " participant") : ""); };
+  montrer(el("span", { class: "temps", text: "Le vote" }), tete0(), cartesProfils(false),
+    el("div", { class: "consigne" }, el("p", { text: "Votez sur votre téléphone. Vous pouvez changer d'avis jusqu'à la révélation." }), compte,
+      el("button", { class: "btn", type: "button", text: "Révéler les votes", onclick: () => { stopEcoute(); resultat0(derniers, true); } })));
+  stopEcoute();
+  const a = Salle.ecouterVotes(voteId, n => { derniers = n; maj(); });
+  const b = Salle.ecouterPresents(n => { presents = n; maj(); });
+  arreterEcoute = () => { if (typeof a === "function") a(); if (typeof b === "function") b(); };
+}
+function resultat0(scores, montrerVotes) {
+  if (tel && Salle.code) Salle.etat({ phase: "attente" });
+  etapes(1);
+  scores = scores.slice(0, PROFILS.length);
+  if (!scores.some(Boolean)) {
+    montrer(el("span", { class: "temps", text: "Le vote" }), el("div", { class: "tete0" }, el("h1", { text: "Aucun vote reçu" })),
+      el("div", { class: "actions" }, el("button", { class: "btn", type: "button", text: "Relancer le vote", onclick: vote0 })));
+    return;
+  }
+  profilsVotes = scores;
+  const rang = type => scores[PROFILS.findIndex(p => p.type === type)];
+  MANCHE2.tours = ORDRE2.slice().sort((a, b) => rang(b.type) - rang(a.type));
+  const max = Math.max(...scores);
+  const tops = PROFILS.filter((_, k) => scores[k] === max);
+  let titre, expl;
+  if (tops.length === PROFILS.length) {
+    titre = "Vos votes se partagent entre les quatre profils.";
+    expl = "La manche 2 garde son ordre de départ.";
+    profilsVotes = null;
+  } else {
+    titre = "Vous croisez surtout " + listeEt(tops.map(p => "« " + p.titre + " »")) + ".";
+    const premiers = MANCHE2.tours.filter(t => tops.some(p => p.type === t.type)).map(t => prenom(t.expert));
+    expl = "Dans la manche 2, vous commencez par " + listeEt(premiers) + ".";
+  }
+  const blocs = el("div", { class: "mot" }, el("h1", { text: titre }), el("p", { class: "expl", text: expl }));
+  if (groupe) blocs.append(el("div", { class: "rebond juste" }, "Avant de continuer, une personne raconte en une phrase le dernier expert " + (tops.length === 1 ? "de ce profil" : tops.length === PROFILS.length ? "difficile à faire parler" : "de l'un de ces profils") + " qu'elle a croisé."));
+  montrer(el("span", { class: "temps", text: "Résultat du vote" }), blocs,
+    montrerVotes ? el("div", { style: "margin-top:18px" }, cartesProfils(false, scores, true)) : null,
+    el("div", { class: "actions" },
+      el("button", { class: "btn", type: "button", text: "Passer à la manche 1", onclick: () => presenter(1) }),
+      el("button", { class: "btn btn-second", type: "button", text: "Aller à la manche 2", onclick: () => presenter(2) })));
+  annoncer(titre + " " + expl);
 }
 
 const parametreSalle = new URLSearchParams(location.search).get("salle");
