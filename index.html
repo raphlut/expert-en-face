@@ -98,16 +98,17 @@ svg{display:block}
 /* Vote */
 .vote-tete{display:flex;gap:18px;align-items:center;margin-bottom:18px}
 .vote-tete svg{flex:none;width:96px;height:96px}
-.vote-tete .dit{font-size:1.02em;color:var(--encre-douce);font-style:italic}
-.vote-tete h1{font-size:1.4em}
+.vote-tete .dit{font-size:1.2em;line-height:1.4;color:var(--encre);background:var(--fond-doux);padding:10px 18px;margin-top:8px;border-radius:4px var(--rayon-surface) var(--rayon-surface) var(--rayon-surface)}
+.vote-tete h1{font-size:1.15em}
 .options{display:grid;gap:12px}
 .option{display:flex;gap:16px;align-items:center;text-align:left;width:100%;border:2px solid var(--bord-controle);background:var(--fond);color:var(--encre);border-radius:var(--rayon-surface);padding:14px 20px;font-size:1.08em;transition:background .2s,border-color .2s,opacity .3s}
 .option .lettre{flex:none;width:44px;height:44px;border-radius:50%;background:var(--structure);color:#fff;display:grid;place-items:center;font-weight:700;font-size:1.05em}
 .option.choisissable:hover{background:var(--fond-accent);border-color:var(--structure)}
 .option:not(.choisissable){cursor:default}
-.option.essayee{opacity:.45;border-style:dashed}
+.option.essayee{background:var(--fond-doux);border-style:dashed;border-color:var(--encre-douce)}
+.option.essayee .opt-txt{color:var(--encre-douce)}
 .option.essayee .lettre{background:var(--encre-douce)}
-.option .deja{display:block;font-size:.7em;font-weight:600;color:var(--encre-douce)}
+.option .deja{display:block;font-size:.8em;font-weight:600;color:var(--encre-douce)}
 .consigne{margin-top:18px;padding:14px 20px;border-radius:var(--rayon-surface);background:var(--fond-doux);display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .consigne p{flex:1;min-width:240px}
 .compte-rebours{position:fixed;inset:0;display:grid;place-items:center;background:color-mix(in srgb,var(--structure) 92%,transparent);color:#fff;font-weight:700;font-size:clamp(90px,16vw,220px);z-index:10}
@@ -116,13 +117,15 @@ svg{display:block}
 .opt-txt{flex:1;min-width:0}
 .jauge-vote{display:flex;align-items:center;gap:10px;margin-top:8px}
 .jauge-vote .rempli{display:block;height:12px;border-radius:6px;background:var(--structure);min-width:4px;transition:width .6s var(--courbe)}
-.jauge-vote .nb{font-size:.75em;font-weight:700;color:var(--structure);white-space:nowrap}
+.jauge-vote .nb{font-size:.9em;font-weight:700;color:var(--structure);white-space:nowrap}
 .salle{text-align:center;max-width:760px;margin:0 auto}
 .salle h1{font-size:clamp(28px,3vw,44px);margin-bottom:14px}
 .salle .lien{font-size:1.25em;font-weight:700;color:var(--info);word-break:break-all;margin:6px 0 18px}
 .salle .code{font-size:clamp(48px,7vw,96px);font-weight:700;letter-spacing:.12em;color:var(--structure);line-height:1}
 .salle .presents{margin-top:16px;font-weight:600}
 .salle .actions{justify-content:center}
+.salle .copier{margin:-6px 0 18px;gap:10px 16px}
+.aide-anim{font-size:.8em;color:var(--encre-douce)}
 .tel{text-align:center;max-width:480px;margin:0 auto;padding-top:6vh}
 .tel-msg{font-size:1.4em;font-weight:600;color:var(--structure);margin-bottom:22px}
 .tel-note{color:var(--encre-douce);font-size:.9em;margin-top:18px}
@@ -178,7 +181,7 @@ svg{display:block}
 .etat-collectif{margin-top:16px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:.85em}
 .jauge{flex:1;min-width:220px}
 .jauge .lib{font-weight:600;color:var(--structure);font-size:.9em;margin-bottom:4px}
-.barre-jauge{height:16px;border-radius:8px;background:var(--fond-doux);overflow:hidden}
+.barre-jauge{height:18px;border-radius:9px;background:var(--fond);border:2px solid var(--structure);overflow:hidden}
 .barre-jauge span{display:block;height:100%;border-radius:8px;transition:width .7s var(--courbe)}
 .pepites{display:flex;gap:6px}
 .pep{width:44px;opacity:.3}
@@ -213,7 +216,6 @@ svg{display:block}
 @media (max-width:560px){
   .barre{gap:10px;padding:10px 16px}
   .ecran{padding:18px 16px 32px}
-  .barre-titre{display:none}
   .vote-tete svg{width:70px;height:70px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -254,25 +256,25 @@ const MANCHE1 = {
       remplit: 0, texte: "Des intérimaires interviennent sur les presses sans poser leur cadenas : deux fois cette année.", question: "« Qu'est-ce qui se passe à l'atelier pour que vous pensiez à une formation ? »" },
     { dit: "Il faut que ça marque. Ils pourraient y laisser une main.",
       options: [
-        { q: "Je comprends. On mettra des photos d'accidents dans le module, pour que chacun mesure le danger avant d'intervenir.", rep: "Oui, des photos, ça marque. J'en ai quelques-unes.", effet: "Vous choisissez déjà le contenu. S'ils connaissent la règle, des photos n'y changeront rien.", pts: 0 },
+        { q: "Vous avez des photos d'accidents qu'on pourrait mettre dans le module, pour que chacun mesure le danger ?", rep: "Oui, des photos, ça marque. J'en ai quelques-unes.", effet: "Vous choisissez déjà le contenu. S'ils connaissent la règle, des photos n'y changeront rien.", pts: 0 },
         { q: "Combien d'intérimaires sont concernés ?", rep: "Une quinzaine par mois. Ça tourne beaucoup.", effet: "Utile pour connaître le public. Vous ne savez pas encore s'ils connaissent la règle.", pts: 1 },
         { q: "Ils connaissent la règle du cadenas et ne l'appliquent pas, ou ils ne la connaissent pas ?", rep: "Ils la connaissent, on la leur dit à l'accueil. Mais les cadenas sont rangés au magasin, à l'autre bout de l'atelier. Quand une presse se bloque, personne ne va les chercher.", effet: "Ils connaissent la règle. Aucun module ne rapprochera les cadenas des presses : dites-le à Bruno.", pts: 2 } ],
-      remplit: 1, texte: "Oui. Les cadenas sont rangés loin des presses : un module seul ne suffira pas.", question: "« Est-ce qu'ils connaissent la règle sans l'appliquer ? »" },
+      remplit: 1, texte: "Ils connaissent la règle, mais les cadenas sont rangés loin des presses : un module seul ne suffira pas. Reste à voir s'ils savent faire le geste.", question: "« Est-ce qu'ils connaissent la règle sans l'appliquer ? »" },
     { dit: "Bon. À la fin, je veux qu'ils maîtrisent la consignation.",
       options: [
-        { q: "Qu'est-ce que je les verrais faire, devant la presse, si c'était réussi ?", rep: "Avant de mettre les mains dedans, il coupe l'énergie, pose son cadenas et son étiquette, puis il appuie sur le bouton de marche pour vérifier que rien ne bouge.", effet: "Ce geste s'observe : il deviendra votre exercice final.", pts: 2 },
-        { q: "D'accord, je note : maîtriser la consignation.", rep: "Parfait.", effet: "Personne ne voit quelqu'un « maîtriser ». Vous ne saurez pas quoi évaluer.", pts: 0 },
+        { q: "Qu'est-ce que je les verrais faire, devant la presse, si c'était réussi ?", rep: "Avant de mettre les mains dedans, il coupe les énergies, pose son cadenas et son étiquette, cale le coulisseau, puis il appuie sur le bouton de marche pour vérifier que rien ne bouge.", effet: "Ce geste s'observe : il deviendra votre exercice final.", pts: 2 },
+        { q: "Maîtriser la consignation, d'accord : je le mets comme objectif du module ?", rep: "Parfait, c'est exactement ça.", effet: "Personne ne voit quelqu'un « maîtriser ». Vous ne saurez pas quoi évaluer.", pts: 0 },
         { q: "Il faut qu'ils connaissent par cœur toutes les étapes de la consignation, dans l'ordre ?", rep: "Oui, les étapes, c'est la base.", effet: "Ils sauront les réciter. Ce qu'ils doivent faire devant la presse reste flou.", pts: 0 } ],
-      remplit: 2, texte: "Couper l'énergie, poser cadenas et étiquette, tenter un démarrage avant d'intervenir.", question: "« Qu'est-ce que je les verrais faire, si c'était réussi ? »" },
-    { dit: "Et le module, vous me le livrez quand ?",
+      remplit: 2, texte: "Couper les énergies, poser cadenas et étiquette, caler le coulisseau, tenter un démarrage avant d'intervenir.", question: "« Qu'est-ce que je les verrais faire, si c'était réussi ? »" },
+    { dit: "Et le module, vous me le livrez quand ? J'ai l'audit sécurité le 30.",
       options: [
-        { q: "Pour l'audit du 30, qu'est-ce que vous devez montrer exactement ?", rep: "Que les intérimaires sont formés : une feuille de présence, un taux de réussite au quiz.", effet: "Utile pour la date de l'audit. Il manque la personne qui dira si le problème est réglé.", pts: 1 },
+        { q: "Pour l'audit du 30, qu'est-ce que vous devez montrer exactement ?", rep: "Que les intérimaires sont formés : une feuille de présence, un taux de réussite au quiz.", effet: "Vous savez ce que l'auditeur veut voir : des présences et un score. Il vous manque la personne qui dira si les cadenas sont posés.", pts: 1 },
         { q: "Avant la date : qui dira que c'est réussi, et en regardant quoi ?", rep: "Le responsable sécurité. Il suit les interventions sans cadenas que les chefs d'équipe lui signalent.", effet: "Vous connaissez le juge et son indicateur.", pts: 2 },
-        { q: "Je peux vous le livrer pour le 30, sans problème.", rep: "Super, je préviens l'auditeur.", effet: "Vous vous engagez sur une date sans savoir sur quoi on vous jugera.", pts: 0 } ],
+        { q: "Le 30, c'est pour la mise en ligne, ou il faut que tous les intérimaires l'aient suivi ?", rep: "Mis en ligne, ça suffira pour l'auditeur.", effet: "Vous précisez la date sans savoir sur quoi on vous jugera.", pts: 0 } ],
       remplit: 3, texte: "Le responsable sécurité, sur les interventions sans cadenas signalées par les chefs d'équipe.", question: "« Qui dira que c'est réussi, et en regardant quoi ? »" },
     { dit: "Pour le contenu, tout est dans la procédure. Je vous l'envoie.",
       options: [
-        { q: "Merci. Avec la procédure et des photos de l'atelier, je devrais pouvoir m'en sortir seul.", rep: "Parfait, ça m'arrange : je suis débordé.", effet: "La procédure dit ce qu'on doit faire. Sans Bruno, vous ne verrez pas ce qui coince devant la presse.", pts: 0 },
+        { q: "Vous avez aussi des photos ou des vidéos de l'atelier que je pourrais utiliser ?", rep: "Oui, je vous les joins avec la procédure. Avec ça, vous avez tout. Ça m'arrange, je suis débordé.", effet: "Les documents disent ce qu'on doit faire. Sans voir Bruno à la presse, vous ne saurez pas ce qui coince.", pts: 0 },
         { q: "Qui d'autre connaît bien le sujet ?", rep: "Yannick, le chef d'équipe de nuit. Mais il est difficile à joindre.", effet: "Yannick pourra servir plus tard. Pour l'instant, vous n'avez aucun rendez-vous.", pts: 1 },
         { q: "Je la lirai. Pouvez-vous me montrer une consignation à la presse, et quand ?", rep: "Mardi ou jeudi à 7 h, à la prise de poste. Une demi-heure, pas plus.", effet: "Vous verrez le geste en vrai, sur un créneau précis.", pts: 2 } ],
       remplit: 4, texte: "Mardi ou jeudi à 7 h, 30 minutes, démonstration à la presse.", question: "« Pouvez-vous me montrer une consignation à la presse, et quand ? »" }
@@ -280,10 +282,10 @@ const MANCHE1 = {
 };
 
 const R = {
-  cours: "L'expert fait un cours. Relance : faites-lui raconter un cas, ou demandez l'erreur du débutant.",
-  procedure: "L'expert récite la procédure. Relance : demandez ce qu'elle ne dit pas, en promettant de ne citer personne.",
-  depend: "L'expert répond « ça dépend ». Relance : regardez-le faire et demandez-lui de dire tout haut ce qu'il regarde.",
-  sigles: "L'expert parle en sigles. Relance : demandez-lui de l'expliquer à quelqu'un qui arrive demain."
+  cours: "Il vous explique comment ça devrait se passer. Cherchez la question qui l'oblige à parler d'un jour précis, ou de quelqu'un qui s'est trompé.",
+  procedure: "Il vous donne la version écrite. Demandez-vous ce qui le retient de vous raconter les écarts.",
+  depend: "Il ne trouve pas les mots parce qu'il n'y pense plus en le faisant. Où faudrait-il être pour que les mots lui viennent ?",
+  sigles: "Il vous parle comme à un collègue. À qui faudrait-il qu'il s'adresse pour changer de mots ?"
 };
 
 const MANCHE2 = {
@@ -293,13 +295,13 @@ const MANCHE2 = {
       dit: "Pour les transmissions, il faut d'abord comprendre les transmissions ciblées. On distingue les données, les actions et les résultats : c'est le modèle DAR. Ensuite…",
       options: [
         { q: "Pouvez-vous me détailler le modèle DAR, avec un exemple pour chaque lettre ?", rep: "Alors, les données, ce sont les observations du soignant. Les actions…", effet: "Le cours continue.", pts: 0 },
-        { q: "Racontez-moi la dernière fois qu'une nouvelle a raté une transmission.", rep: "Mardi, une nouvelle a noté « patiente agitée » sans dire depuis quand. L'équipe de nuit a cru que c'était habituel. C'était une infection urinaire.", effet: "Elle raconte un cas réel : l'oubli et ce qu'il a provoqué.", pts: 2 },
+        { q: "Racontez-moi la dernière fois qu'une nouvelle a raté une transmission.", rep: "Mardi, une nouvelle a noté « résidente agitée » sans dire depuis quand. L'équipe de nuit a cru que c'était habituel. C'était une infection urinaire.", effet: "Elle raconte un cas réel : l'oubli et ce qu'il a provoqué.", pts: 2 },
         { q: "Montrez-moi comment vous faites, en disant tout haut ce que vous regardez.", rep: "Là, maintenant ? Je n'ai pas de transmission en cours. Je peux vous expliquer le principe, plutôt.", effet: "Rien à montrer à ce moment-là : elle repart sur l'explication.", pts: 0 } ] },
     { expert: { nom: "Mehdi", metier: "Agent de quai, plateforme logistique", perso: "mehdi" }, pepite: "L'écart du vendredi soir : la couleur de l'étiquette remplace le scan.", type: "procedure",
       dit: "C'est simple : on scanne le colis, on vérifie l'étiquette, on le pose sur la palette du bon transporteur. Tout est dans le mode opératoire.",
       options: [
-        { q: "Racontez-moi votre journée d'hier, du début à la fin.", rep: "J'ai pris mon poste à 6 h, j'ai scanné, vérifié, posé sur les palettes. Une journée normale.", effet: "Il raconte, mais sans sortir de la version officielle : rien ne lui dit qu'il peut parler des écarts.", pts: 0 },
-        { q: "D'accord, je reprendrai le mode opératoire tel quel dans le module, étape par étape.", rep: "Très bien, il est à jour.", effet: "Votre module recopiera la procédure. Les erreurs du quai n'y seront pas.", pts: 0 },
+        { q: "Racontez-moi votre journée d'hier, du début à la fin.", rep: "J'ai pris mon poste à 6 h, j'ai scanné, vérifié, posé sur les palettes. Une journée normale.", effet: "Il raconte, mais sans sortir de la version officielle : rien ne lui dit qu'il peut parler des écarts.", pts: 1 },
+        { q: "Je peux reprendre le mode opératoire tel quel dans le module, étape par étape ?", rep: "Bien sûr, il est à jour.", effet: "Votre module recopiera la procédure. Les erreurs du quai n'y seront pas.", pts: 0 },
         { q: "Qu'est-ce que le mode opératoire ne dit pas ? Je ne citerai pas votre nom.", rep: "Le vendredi soir, le camion attend. On ne scanne plus, on regarde juste la couleur de l'étiquette. C'est là que les erreurs arrivent.", effet: "Il vous dit quand la règle saute : le vendredi soir, quand le camion attend.", pts: 2 } ] },
     { expert: { nom: "Sylvie", metier: "Boulangère", perso: "sylvie" }, pepite: "Deux indices : le creux qui remonte doucement, le volume qui double.", type: "depend",
       dit: "La pâte est prête quand elle est prête. Ça dépend de la farine, du temps qu'il fait. Ça se sent.",
@@ -310,9 +312,9 @@ const MANCHE2 = {
     { expert: { nom: "Julien", metier: "Technicien réseau", perso: "julien" }, pepite: "La borne wifi expliquée avec des mots de nouveau.", type: "sigles",
       dit: "Si le VLAN n'est pas tagué sur le trunk, le switch drop les trames et l'AP ne remonte pas.",
       options: [
-        { q: "Racontez-moi la dernière fois que c'est arrivé.", rep: "La semaine dernière, un AP au troisième : le trunk n'était pas tagué sur le bon VLAN, j'ai corrigé la conf.", effet: "Un cas, encore en sigles. Faites-le d'abord traduire.", pts: 0 },
-        { q: "Expliquez-le-moi comme à quelqu'un qui arrive demain dans l'équipe.", rep: "La borne wifi est branchée sur un câble qui transporte plusieurs réseaux. Si on ne lui a pas indiqué le sien, elle ne marche pas pour les utilisateurs.", effet: "Un nouveau comprendrait cette phrase.", pts: 2 },
-        { q: "D'accord, je note les mots-clés : VLAN, trunk, AP. Je chercherai les définitions.", rep: "Voilà.", effet: "Vous avez trois sigles et aucune explication.", pts: 0 } ] },
+        { q: "Racontez-moi la dernière fois que c'est arrivé.", rep: "La semaine dernière, un AP au troisième : le VLAN des bornes n'était pas tagué sur le trunk, j'ai corrigé la conf.", effet: "Un cas, encore en sigles. Faites-le d'abord traduire.", pts: 1 },
+        { q: "Expliquez-le-moi comme à quelqu'un qui arrive demain dans l'équipe.", rep: "La borne wifi est branchée sur un câble qui transporte plusieurs réseaux. Si la prise ne laisse pas passer le sien, la borne ne marche pas pour les utilisateurs.", effet: "Un nouveau comprendrait cette phrase.", pts: 2 },
+        { q: "VLAN, trunk, AP : vous pouvez m'envoyer les définitions par écrit ?", rep: "Je vous envoie le glossaire du service.", effet: "Vous aurez trois définitions, et toujours aucune explication de la panne.", pts: 0 } ] },
     { expert: { nom: "Patrick", metier: "Conseiller bancaire", perso: "patrick" }, pepite: "L'erreur du débutant : calculer avant d'écouter le projet.", type: "cours",
       dit: "Le crédit immobilier, c'est d'abord le taux d'endettement. On divise les charges par les revenus. Ensuite il y a le reste à vivre…",
       options: [
@@ -332,9 +334,9 @@ const MANCHE2 = {
         { q: "Je peux monter avec vous ? Dites tout haut ce que vous regardez avant de repartir.", rep: "Rétro droit, la porte arrière, rétro gauche pour le vélo qui remonte. Puis le piéton qui court vers l'arrêt : lui, je l'attends si je l'ai vu avant de fermer.", effet: "Vous avez l'ordre de ses coups d'œil, et une règle à elle que la consigne n'écrit pas.", pts: 2 },
         { q: "Racontez-moi votre toute première semaine au volant, quand vous débutiez sur la ligne.", rep: "Oh, c'était il y a vingt ans. J'étais stressée, je ne me souviens pas des détails.", effet: "Trop loin : elle ne s'en souvient plus.", pts: 0 } ] },
     { expert: { nom: "Bertrand", metier: "Comptable", perso: "bertrand" }, pepite: "La clôture racontée à un alternant.", type: "sigles",
-      dit: "En clôture, on passe les FNP et les CCA, on lettre le 401 et on justifie le 471 avant la liasse.",
+      dit: "En clôture, on passe les FNP et les CCA, on lettre le 401 et on solde le 471 avant la liasse.",
       options: [
-        { q: "Quelle est votre règle à vous, celle que vous donneriez à un nouveau ?", rep: "Ne jamais laisser traîner le 471.", effet: "Sa règle reste en code comptable.", pts: 0 },
+        { q: "Quelle est votre règle à vous, celle que vous donneriez à un nouveau ?", rep: "Ne jamais laisser traîner le 471.", effet: "C'est bien sa règle à lui, mais en code comptable : un nouveau ne la comprendrait pas.", pts: 1 },
         { q: "Pouvez-vous m'expliquer les FNP ?", rep: "Les factures non parvenues : on les passe en 408, et au début de l'exercice suivant…", effet: "Il enchaîne sur un cours, sigle par sigle.", pts: 0 },
         { q: "Expliquez-moi la clôture comme à un alternant qui arrive lundi.", rep: "En fin d'année, on range chaque dépense dans la bonne année : les factures pas encore reçues, et ce qu'on a payé d'avance pour l'an prochain. Puis on vérifie qu'il ne reste rien dans le compte d'attente.", effet: "Plus un seul sigle : il dit ce qu'on fait en fin d'année, et pourquoi.", pts: 2 } ] }
   ]
@@ -381,18 +383,28 @@ const Salle = {
       maj: (chemin, v) => d.update(d.ref(db, chemin), v),
       lire: async chemin => (await d.get(d.ref(db, chemin))).val(),
       ecouter: (chemin, cb) => d.onValue(d.ref(db, chemin), s => cb(s.val())),
-      aLaDeconnexion: chemin => d.onDisconnect(d.ref(db, chemin)).remove()
+      aLaDeconnexion: chemin => d.onDisconnect(d.ref(db, chemin)).remove(),
+      surConnexion: cb => d.onValue(d.ref(db, ".info/connected"), s => cb(s.val() === true))
     };
   },
   async ouvrir() {
     await this.connecter();
+    /* Même animateur, même navigateur : on rouvre sa salle des 6 dernières heures, pour que les téléphones restent connectés après un rechargement */
+    let garde = null;
+    try { garde = JSON.parse(localStorage.getItem("expert-salle") || "null"); } catch (e) { garde = null; }
+    if (garde && Date.now() - garde.t < 6 * 3600e3) {
+      try {
+        const e = await this.api.lire("salles/" + garde.code + "/etat");
+        if (e && e.anim === this.uid) { this.code = garde.code; await this.etat({ phase: "attente" }); return this.code; }
+      } catch (e) { /* salle introuvable : on en ouvre une autre */ }
+    }
     const L = "ABCDEFGHJKLMNPQRSTUVWXYZ";
     for (let essai = 0; essai < 5; essai++) {
       const code = Array.from({ length: 4 }, () => L[Math.floor(Math.random() * L.length)]).join("");
       try {
         if (await this.api.lire("salles/" + code + "/etat")) continue;
         await this.api.ecrire("salles/" + code + "/etat", { anim: this.uid, phase: "attente", voteId: "", bloquees: "", cree: Date.now() });
-        this.api.aLaDeconnexion("salles/" + code);
+        try { localStorage.setItem("expert-salle", JSON.stringify({ code, t: Date.now() })); } catch (e) { /* stockage refusé : la salle marche quand même */ }
         this.code = code; return code;
       } catch (e) { /* code déjà pris : on en tire un autre */ }
     }
@@ -416,6 +428,7 @@ function simulateur() {
     lire: async c => structuredClone(lire(c) ?? null),
     ecouter: (c, cb) => { abonnes.push([c, cb]); cb(structuredClone(lire(c) ?? null)); return () => {}; },
     aLaDeconnexion: () => {},
+    surConnexion: cb => cb(true),
     _poser: poser, _lire: lire
   };
 }
@@ -435,32 +448,46 @@ async function participant(code) {
   try { await Salle.connecter(); } catch (e) { zone.replaceChildren(el("p", { class: "tel-msg", text: "Connexion impossible. Vérifiez votre réseau, puis rechargez la page." })); return; }
   Salle.code = code;
   const moi = "salles/" + code;
-  let monVote = null, voteEnCours = "";
-  Salle.api.ecouter(moi + "/etat", e => {
+  let monVote = null, voteEnCours = "", dernier = null;
+  const rendre = e => {
     if (!e) { zone.replaceChildren(el("p", { class: "tel-msg", text: "Cette salle n'existe pas ou elle est fermée. Vérifiez le code avec votre formateur." })); return; }
-    if (e.voteId !== voteEnCours) { voteEnCours = e.voteId; monVote = null; }
     if (e.phase !== "vote") {
-      zone.replaceChildren(...[el("p", { class: "tel-msg", text: "Regardez l'écran partagé." }), monVote !== null ? el("p", { class: "tel-note", text: "Votre vote : " + LETTRES[monVote] }) : null].filter(Boolean));
+      const msg = e.mode === "chat" ? "Le vote se fait maintenant dans le chat. Regardez l'écran partagé." : "Regardez l'écran partagé.";
+      zone.replaceChildren(...[el("p", { class: "tel-msg", text: msg }), monVote !== null ? el("p", { class: "tel-note", text: "Votre vote : " + LETTRES[monVote] }) : null].filter(Boolean));
       return;
     }
     const bloquees = String(e.bloquees || "").split(",").filter(Boolean).map(Number);
-    const boutons = el("div", { class: "tel-boutons" });
     const nb = e.nb || 3;
+    const boutons = el("div", { class: "tel-boutons" });
     LETTRES.slice(0, nb).forEach((L, i) => {
       const b = el("button", { type: "button", class: "tel-lettre", text: L, "aria-pressed": String(monVote === i),
         onclick: () => { monVote = i; Salle.api.ecrire(moi + "/votes/" + voteEnCours + "/" + Salle.uid, i); boutons.querySelectorAll("button").forEach((x, k) => x.setAttribute("aria-pressed", String(k === i))); $(".tel-note", zone).textContent = "Vote envoyé : " + L + ". Vous pouvez changer d'avis tant que les votes ne sont pas révélés."; } });
       b.disabled = bloquees.includes(i);
       boutons.append(b);
     });
-    zone.replaceChildren(el("p", { class: "tel-msg", text: nb === 4 ? "Votez : A, B, C ou D ?" : "Votez : A, B ou C ?" }), boutons, el("p", { class: "tel-note", text: monVote !== null ? "Vote envoyé : " + LETTRES[monVote] + "." : "Lisez les choix sur l'écran partagé." }));
+    const note = monVote !== null ? "Vote envoyé : " + LETTRES[monVote] + "." : bloquees.length ? "Les lettres grisées ont déjà été essayées." : "Lisez les choix sur l'écran partagé.";
+    zone.replaceChildren(el("p", { class: "tel-msg", text: nb === 4 ? "Votez : A, B, C ou D ?" : "Votez : A, B ou C ?" }), boutons, el("p", { class: "tel-note", text: note }));
+  };
+  Salle.api.ecouter(moi + "/etat", async e => {
+    dernier = e;
+    if (e && e.voteId !== voteEnCours) {
+      voteEnCours = e.voteId; monVote = null;
+      if (e.voteId) {
+        try { const v = await Salle.api.lire(moi + "/votes/" + e.voteId + "/" + Salle.uid); if (typeof v === "number" && voteEnCours === e.voteId) monVote = v; } catch (x) { /* pas de vote à relire */ }
+      }
+    }
+    rendre(dernier);
   });
-  await Salle.api.ecrire(moi + "/presents/" + Salle.uid, true);
-  Salle.api.aLaDeconnexion(moi + "/presents/" + Salle.uid);
+  Salle.api.surConnexion(ok => {
+    if (!ok) return;
+    Salle.api.aLaDeconnexion(moi + "/presents/" + Salle.uid);
+    Salle.api.ecrire(moi + "/presents/" + Salle.uid, true);
+  });
 }
 /* Échappatoire quand la salle n'a pas trouvé : une piste qui ne donne pas la réponse */
 const PISTES1 = [
   "Le quiz et la date viendront plus tard. Il vous manque d'abord le problème que ce module doit régler.",
-  "Une formation ne règle qu'un manque de savoir. Avant de choisir le contenu, vérifiez que ce manque existe.",
+  "Une formation ne règle que ce que les gens ne savent pas, ou ne savent pas faire. Avant de choisir le contenu, vérifiez que ce manque existe.",
   "Demandez-vous comment vous saurez, le jour venu, qu'un intérimaire a réussi.",
   "Avant de vous engager sur une date, demandez-vous sur quoi votre module sera jugé.",
   "Pensez à ce que vous ne trouverez dans aucun document."
@@ -471,7 +498,7 @@ const PROFILS = [
   { type: "cours", titre: "Le prof", trait: "Il reprend tout depuis la théorie. Au bout d'une heure, vous avez un cours et toujours aucun exemple de son travail.", cit: "Il faut d'abord comprendre le modèle DAR." },
   { type: "procedure", titre: "Le gardien du classeur", trait: "Il vous renvoie au document officiel. Les raccourcis que l'équipe prend chaque jour, il les garde pour lui.", cit: "Tout est dans le mode opératoire." },
   { type: "depend", titre: "Le « ça se sent »", trait: "Il fait le geste sans y penser. Quand vous lui demandez comment, il répond « ça dépend ».", cit: "La pâte est prête quand elle est prête." },
-  { type: "sigles", titre: "Le roi des sigles", trait: "Il vous parle comme à un collègue de vingt ans de maison. Un nouveau décroche dès la deuxième phrase.", cit: "On lettre le 401 et on justifie le 471." }
+  { type: "sigles", titre: "Le roi des sigles", trait: "Il vous parle comme à un collègue de vingt ans de maison. Un nouveau décroche dès la deuxième phrase.", cit: "On lettre le 401 et on solde le 471." }
 ];
 const MANCHE0 = { titre: "Manche 0 · Vos experts", tours: [null] };
 const ORDRE2 = MANCHE2.tours.slice();
@@ -515,7 +542,7 @@ const verdict = (t, o) => o.pts === meilleur(t) ? "juste" : o.pts > 0 ? "partiel
 /* ---------- Accueil ---------- */
 function accueil() {
   manche = null; etapes();
-  $("#barreTitre").textContent = "L'expert en face";
+  titreBarre("L'expert en face");
   $("#btnAccueil").hidden = true;
   const galerie = el("div", { class: "galerie", "aria-hidden": "true" });
   Object.keys(PERSOS).forEach(k => galerie.append(svg(k)));
@@ -546,7 +573,7 @@ function presenter(m) {
   manche = m === 1 ? MANCHE1 : MANCHE2; manche.num = m;
   numTour = 0; patience = 100; parti = false; resultats = [];
   $("#btnAccueil").hidden = false;
-  $("#barreTitre").textContent = manche.titre;
+  titreBarre(manche.titre);
   etapes(-1);
   let gauche, texte;
   if (m === 1) {
@@ -564,7 +591,7 @@ function presenter(m) {
   }
   if (m === 2 && profilsVotes) texte.append(el("p", { class: "txt", text: "Vous commencez par les experts que vous croisez le plus souvent." }));
   if (tel) texte.append(el("p", { class: "txt", text: "À chaque question, chacun vote sur son téléphone. Si les votes sont partagés, vous échangez, puis vous revotez." }));
-  else if (groupe) texte.append(el("p", { class: "txt", text: "À chaque question : à trois, tout le monde vote dans le chat. Si les votes sont partagés, vous échangez jusqu'à vous mettre d'accord." }));
+  else if (groupe) texte.append(el("p", { class: "txt", text: "À chaque question, tout le monde vote dans le chat au même signal. Si les votes sont partagés, vous échangez jusqu'à vous mettre d'accord." }));
   texte.append(el("div", { class: "actions" }, el("button", { class: "btn", type: "button", text: "Commencer", onclick: () => { essais = []; if (tel && !Salle.code) { suiteSalle = parole; ecranSalle(); } else parole(); } })));
   montrer(el("div", { class: "duo" }, gauche, texte));
 }
@@ -611,8 +638,8 @@ function voter() {
   }
   if (tel) { voteTel(); return; }
   const consigne = el("div", { class: "consigne" },
-    el("p", { text: "Lisez les trois réponses. À trois, chacun écrit sa lettre dans le chat, en même temps." }),
-    el("button", { class: "btn", type: "button", text: "1, 2, 3… votez !", onclick: compteARebours }));
+    el("p", { text: "Lisez les trois réponses. Au signal, chacun écrit sa lettre dans le chat, en même temps." }),
+    el("button", { class: "btn", type: "button", text: "3, 2, 1… votez !", onclick: compteARebours }));
   montrer(el("span", { class: "temps", text: "Temps 1 · Le vote" + (essais.length ? " (nouvel essai)" : "") }),
     teteVote(t, ex, "Que répondez-vous à " + prenom(ex) + " ?"), listeOptions(t, false), consigne);
 }
@@ -701,14 +728,14 @@ function feedback(i) {
     echap = manche.num === 1
       ? el("div", {}, "Ce que vous savez maintenant :", el("span", { class: "detail", text: t.texte }))
       : el("div", {}, "Votre pépite pour le module :", el("span", { class: "detail", text: t.pepite }));
-    boutons.push(el("button", { class: "btn", type: "button", text: numTour === manche.tours.length - 1 ? "Voir le bilan" : "Question suivante", onclick: suite }));
+    boutons.push(el("button", { class: "btn", type: "button", text: numTour === manche.tours.length - 1 ? "Voir le bilan" : manche.num === 1 ? "Question suivante" : "Expert suivant", onclick: suite }));
   } else if (parti) {
     echap = el("div", {}, "Notez dans votre mail de suivi la question qu'il vous restait à poser :", el("span", { class: "detail", text: t.question }));
     boutons.push(el("button", { class: "btn", type: "button", text: "Voir le bilan", onclick: suite }));
   } else {
     echap = el("div", {}, el("span", { text: manche.num === 1 ? PISTES1[numTour] : R[t.type] }));
-    if (reste) boutons.push(el("button", { class: "btn", type: "button", text: "Revoter", onclick: voter }));
-    boutons.push(el("button", { class: reste ? "btn btn-second" : "btn", type: "button", text: "Passer à la suite", onclick: suite }));
+    if (reste) boutons.push(el("button", { class: "btn", type: "button", text: "Essayer une autre question", onclick: voter }));
+    boutons.push(el("button", { class: reste ? "btn btn-second" : "btn", type: "button", text: numTour === manche.tours.length - 1 ? "Voir le bilan" : manche.num === 1 ? "Passer à la question suivante" : "Passer à l'expert suivant", onclick: suite }));
   }
 
   const blocs = el("div", { class: "mot" }, el("h1", { text: etat }), el("p", { class: "expl", text: o.effet }), el("div", { class: "rebond " + v }, echap));
@@ -837,24 +864,35 @@ async function ecranSalle() {
     el("h1", { text: "Sortez votre téléphone" }),
     el("p", { class: "txt", text: "Ouvrez ce lien, sur votre téléphone ou dans un autre onglet :" }),
     el("p", { class: "lien", text: /^https?:/.test(location.protocol) ? Salle.lienParticipant() : "(le lien apparaîtra une fois le jeu mis en ligne)" }),
+    /^https?:/.test(location.protocol) ? el("div", { class: "actions copier" },
+      el("button", { class: "btn btn-second", type: "button", text: "Copier le lien", onclick: async e => { const b = e.currentTarget; try { await navigator.clipboard.writeText(Salle.lienParticipant()); b.textContent = "Lien copié"; } catch (x) { b.textContent = "Copie impossible : sélectionnez le lien"; } } }),
+      el("span", { class: "aide-anim", text: "Animateur : collez-le dans le chat de la classe virtuelle." })) : null,
     el("p", { class: "txt", text: "Le code de la salle :" }),
     el("p", { class: "code", text: Salle.code }),
     presents,
     el("div", { class: "actions" }, el("button", { class: "btn", type: "button", text: "Tout le monde est là", onclick: () => { stopEcoute(); const s = suiteSalle || parole; suiteSalle = null; s(); } })));
+  titreBarre(manche.titre);
   stopEcoute();
   arreterEcoute = Salle.ecouterPresents(n => presents.textContent = n + (n > 1 ? " participants connectés" : " participant connecté"));
+}
+function passerAuChat(relancer) {
+  stopEcoute();
+  if (Salle.code) Salle.etat({ phase: "attente", mode: "chat" });
+  tel = false; groupe = true;
+  relancer();
 }
 function voteTel() {
   const t = manche.tours[numTour], ex = expertDu(t);
   const voteId = manche.num + "-" + numTour + "-" + Date.now().toString(36);
-  Salle.etat({ phase: "vote", voteId, bloquees: essais.join(","), nb: 3 });
+  Salle.etat({ phase: "vote", voteId, bloquees: essais.join(","), nb: 3, mode: "tel" });
   const compte = el("p", { text: "0 vote reçu" });
   let derniers = [0, 0, 0], presents = 0;
   const maj = () => { const n = derniers.reduce((a, b) => a + b, 0); compte.textContent = n + (n > 1 ? " votes reçus" : " vote reçu") + (presents ? " sur " + presents + (presents > 1 ? " participants" : " participant") : ""); };
   montrer(el("span", { class: "temps", text: "Temps 1 · Le vote" + (essais.length ? " (nouvel essai)" : "") }),
     teteVote(t, ex, "Que répondez-vous à " + prenom(ex) + " ?"), listeOptions(t, false),
     el("div", { class: "consigne" }, el("p", { text: "Votez sur votre téléphone. Vous pouvez changer d'avis jusqu'à la révélation." }), compte,
-      el("button", { class: "btn", type: "button", text: "Révéler les votes", onclick: () => { stopEcoute(); revelerVotes(derniers); } })));
+      el("button", { class: "btn", type: "button", text: "Révéler les votes", onclick: () => { stopEcoute(); revelerVotes(derniers); } }),
+      el("button", { class: "btn btn-second", type: "button", text: "Passer au vote dans le chat", onclick: () => passerAuChat(voter) })));
   stopEcoute();
   const a = Salle.ecouterVotes(voteId, n => { derniers = n; maj(); });
   const b = Salle.ecouterPresents(n => { presents = n; maj(); });
@@ -877,11 +915,12 @@ function revelerVotes(n) {
 }
 
 /* ---------- Manche 0 : vos experts ---------- */
+const titreBarre = x => { $("#barreTitre").textContent = x + (Salle.code ? " · Salle " + Salle.code : ""); };
 const listeEt = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " et " + a[a.length - 1];
 function presenter0() {
   manche = MANCHE0; manche.num = 0; numTour = 0; resultats = [];
   $("#btnAccueil").hidden = false;
-  $("#barreTitre").textContent = MANCHE0.titre;
+  titreBarre(MANCHE0.titre);
   etapes(-1);
   const gauche = el("div", { class: "troupe" }); ORDRE2.forEach(t => gauche.append(svg(t.expert.perso)));
   const texte = el("div", {},
@@ -923,13 +962,14 @@ function vote0() {
 }
 function voteTel0() {
   const voteId = "0-" + Date.now().toString(36);
-  Salle.etat({ phase: "vote", voteId, bloquees: "", nb: 4 });
+  Salle.etat({ phase: "vote", voteId, bloquees: "", nb: 4, mode: "tel" });
   const compte = el("p", { text: "0 vote reçu" });
   let derniers = [0, 0, 0, 0], presents = 0;
   const maj = () => { const n = derniers.reduce((a, b) => a + b, 0); compte.textContent = n + (n > 1 ? " votes reçus" : " vote reçu") + (presents ? " sur " + presents + (presents > 1 ? " participants" : " participant") : ""); };
   montrer(el("span", { class: "temps", text: "Le vote" }), tete0(), cartesProfils(false),
     el("div", { class: "consigne" }, el("p", { text: "Votez sur votre téléphone. Vous pouvez changer d'avis jusqu'à la révélation." }), compte,
-      el("button", { class: "btn", type: "button", text: "Révéler les votes", onclick: () => { stopEcoute(); resultat0(derniers, true); } })));
+      el("button", { class: "btn", type: "button", text: "Révéler les votes", onclick: () => { stopEcoute(); resultat0(derniers, true); } }),
+      el("button", { class: "btn btn-second", type: "button", text: "Passer au vote dans le chat", onclick: () => passerAuChat(vote0) })));
   stopEcoute();
   const a = Salle.ecouterVotes(voteId, n => { derniers = n; maj(); });
   const b = Salle.ecouterPresents(n => { presents = n; maj(); });
@@ -965,13 +1005,13 @@ function resultat0(scores, montrerVotes) {
     montrerVotes ? el("div", { style: "margin-top:18px" }, cartesProfils(false, scores, true)) : null,
     el("div", { class: "actions" },
       el("button", { class: "btn", type: "button", text: "Passer à la manche 1", onclick: () => presenter(1) }),
-      el("button", { class: "btn btn-second", type: "button", text: "Aller à la manche 2", onclick: () => presenter(2) })));
+      el("button", { class: "btn btn-second", type: "button", text: "Passer à la manche 2", onclick: () => presenter(2) })));
   annoncer(titre + " " + expl);
 }
 
 const parametreSalle = new URLSearchParams(location.search).get("salle");
 
-$("#btnAccueil").addEventListener("click", () => { if (confirm("Revenir à l'accueil ? La partie en cours sera perdue.")) accueil(); });
+$("#btnAccueil").addEventListener("click", () => { if (confirm("Revenir à l'accueil ? La partie en cours sera perdue.")) { stopEcoute(); if (Salle.code) Salle.etat({ phase: "attente" }); accueil(); } });
 if (parametreSalle) participant(parametreSalle.toUpperCase().slice(0, 4)); else accueil();
 </script>
 </body>
