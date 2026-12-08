@@ -276,7 +276,7 @@ const MANCHE2 = {
       options: [
         { q: "Racontez-moi votre journée d'hier, du début à la fin.", rep: "J'ai pris mon poste à 6 h, j'ai scanné, vérifié, posé sur les palettes. Une journée normale.", effet: "Il raconte, mais sans sortir de la version officielle : rien ne lui dit qu'il peut parler des écarts.", pts: 0 },
         { q: "D'accord, je reprendrai le mode opératoire tel quel dans le module, étape par étape.", rep: "Très bien, il est à jour.", effet: "Votre module recopiera la procédure. Les erreurs du quai n'y seront pas.", pts: 0 },
-        { q: "Qu'est-ce que le mode opératoire ne dit pas ? Je ne citerai pas votre nom.", rep: "Le vendredi soir, le camion attend. On ne scanne plus, on regarde juste la couleur de l'étiquette. C'est là que les erreurs arrivent.", effet: "Il vous livre l'écart réel et le moment où il arrive.", pts: 2 } ] },
+        { q: "Qu'est-ce que le mode opératoire ne dit pas ? Je ne citerai pas votre nom.", rep: "Le vendredi soir, le camion attend. On ne scanne plus, on regarde juste la couleur de l'étiquette. C'est là que les erreurs arrivent.", effet: "Il vous dit quand la règle saute : le vendredi soir, quand le camion attend.", pts: 2 } ] },
     { expert: { nom: "Sylvie", metier: "Boulangère", perso: "sylvie" }, pepite: "Deux indices : le creux qui remonte doucement, le volume qui double.", type: "depend",
       dit: "La pâte est prête quand elle est prête. Ça dépend de la farine, du temps qu'il fait. Ça se sent.",
       options: [
@@ -294,25 +294,25 @@ const MANCHE2 = {
       options: [
         { q: "Pouvez-vous me rappeler comment on calcule le reste à vivre, avec un exemple chiffré ?", rep: "On part des revenus, on retire les charges fixes, puis…", effet: "Il reprend son explication.", pts: 0 },
         { q: "Montrez-moi votre logiciel de simulation.", rep: "Voilà l'écran. Ici le taux, ici la durée, ici l'assurance…", effet: "Vous visitez l'outil, mais rien ne dit ce qui se passe avec un client.", pts: 0 },
-        { q: "Quelle erreur fait un débutant au premier rendez-vous avec un client ?", rep: "Il calcule le taux d'endettement avant d'écouter le projet. Le client se sent jugé, et il va voir la banque d'en face.", effet: "Vous tenez l'erreur crédible du débutant et ce qu'elle coûte.", pts: 2 } ] },
+        { q: "Quelle erreur fait un débutant au premier rendez-vous avec un client ?", rep: "Il calcule le taux d'endettement avant d'écouter le projet. Le client se sent jugé, et il va voir la banque d'en face.", effet: "C'est l'erreur que fera votre apprenant, et elle coûte un client.", pts: 2 } ] },
     { expert: { nom: "Nathalie", metier: "Assistante RH", perso: "nathalie" }, pepite: "L'étape qui saute : la DPAE envoyée après l'arrivée.", type: "procedure",
       dit: "Pour une embauche, on suit la check-list : contrat, DPAE, visite médicale, badge. Tout est dans le classeur.",
       options: [
-        { q: "Quelle étape saute quand tout le monde est pressé ? Je ne citerai personne.", rep: "La DPAE. Quand le manager prévient la veille au soir, elle part le lendemain, après l'arrivée du salarié. Elle doit partir avant.", effet: "Elle avoue l'étape qui saute et ce qui la fait sauter.", pts: 2 },
-        { q: "Pouvez-vous m'expliquer ce qu'est la DPAE, et à quoi elle sert exactement ?", rep: "La déclaration préalable à l'embauche. On la fait sur le site de l'Urssaf, elle sert à…", effet: "Elle vous fait un cours sur la DPAE et la check-list reste intacte.", pts: 0 },
+        { q: "Quelle étape saute quand tout le monde est pressé ? Je ne citerai personne.", rep: "La DPAE. Quand le manager prévient la veille au soir, elle part le lendemain, après l'arrivée du salarié. Elle doit partir avant.", effet: "Elle avoue l'étape qui saute : la DPAE, quand le manager prévient trop tard.", pts: 2 },
+        { q: "Pouvez-vous m'expliquer ce qu'est la DPAE, et à quoi elle sert exactement ?", rep: "La déclaration préalable à l'embauche. On la fait sur le site de l'Urssaf, elle sert à…", effet: "Elle vous fait un cours sur la DPAE. Vous ne savez toujours pas quelle étape saute.", pts: 0 },
         { q: "Montrez-moi le classeur, que je voie comment les étapes sont rangées.", rep: "Voilà. Onglet 1, le contrat. Onglet 2, la DPAE…", effet: "Vous voyez la version officielle, bien rangée.", pts: 0 } ] },
     { expert: { nom: "Aurélie", metier: "Conductrice de bus", perso: "aurelie" }, pepite: "L'ordre de ses coups d'œil avant de repartir.", type: "depend",
       dit: "Pour savoir si on peut repartir de l'arrêt, ça dépend. Avec l'habitude, on le sent.",
       options: [
         { q: "Il y a une règle écrite pour ça, dans les consignes de l'exploitant ?", rep: "La consigne dit de vérifier les rétroviseurs. Le reste, c'est l'expérience.", effet: "Elle cite la consigne et renvoie le reste à l'expérience.", pts: 0 },
-        { q: "Je peux monter avec vous ? Dites tout haut ce que vous regardez avant de repartir.", rep: "Rétro droit, la porte arrière, rétro gauche pour le vélo qui remonte. Puis le piéton qui court vers l'arrêt : lui, je l'attends si je l'ai vu avant de fermer.", effet: "Elle décrit l'ordre de ses coups d'œil et donne sa règle à elle.", pts: 2 },
+        { q: "Je peux monter avec vous ? Dites tout haut ce que vous regardez avant de repartir.", rep: "Rétro droit, la porte arrière, rétro gauche pour le vélo qui remonte. Puis le piéton qui court vers l'arrêt : lui, je l'attends si je l'ai vu avant de fermer.", effet: "Vous avez l'ordre de ses coups d'œil, et une règle à elle que la consigne n'écrit pas.", pts: 2 },
         { q: "Racontez-moi votre toute première semaine au volant, quand vous débutiez sur la ligne.", rep: "Oh, c'était il y a vingt ans. J'étais stressée, je ne me souviens pas des détails.", effet: "Trop loin : elle ne s'en souvient plus.", pts: 0 } ] },
     { expert: { nom: "Bertrand", metier: "Comptable", perso: "bertrand" }, pepite: "La clôture racontée à un alternant.", type: "sigles",
       dit: "En clôture, on passe les FNP et les CCA, on lettre le 401 et on justifie le 471 avant la liasse.",
       options: [
         { q: "Quelle est votre règle à vous, celle que vous donneriez à un nouveau ?", rep: "Ne jamais laisser traîner le 471.", effet: "Sa règle reste en code comptable.", pts: 0 },
         { q: "Pouvez-vous m'expliquer les FNP ?", rep: "Les factures non parvenues : on les passe en 408, et au début de l'exercice suivant…", effet: "Il enchaîne sur un cours, sigle par sigle.", pts: 0 },
-        { q: "Expliquez-moi la clôture comme à un alternant qui arrive lundi.", rep: "En fin d'année, on range chaque dépense dans la bonne année : les factures pas encore reçues, et ce qu'on a payé d'avance pour l'an prochain. Puis on vérifie qu'il ne reste rien dans le compte d'attente.", effet: "Il dit ce qu'on fait et pourquoi, avec des mots simples.", pts: 2 } ] }
+        { q: "Expliquez-moi la clôture comme à un alternant qui arrive lundi.", rep: "En fin d'année, on range chaque dépense dans la bonne année : les factures pas encore reçues, et ce qu'on a payé d'avance pour l'an prochain. Puis on vérifie qu'il ne reste rien dans le compte d'attente.", effet: "Plus un seul sigle : il dit ce qu'on fait en fin d'année, et pourquoi.", pts: 2 } ] }
   ]
 };
 
@@ -436,9 +436,9 @@ async function participant(code) {
 const PISTES1 = [
   "Le quiz et la date viendront plus tard. Il vous manque d'abord le problème que ce module doit régler.",
   "Une formation ne règle qu'un manque de savoir. Avant de choisir le contenu, vérifiez que ce manque existe.",
-  "Personne ne voit quelqu'un « maîtriser ». Cherchez ce qui se verrait.",
+  "Demandez-vous comment vous saurez, le jour venu, qu'un intérimaire a réussi.",
   "Avant de vous engager sur une date, demandez-vous sur quoi votre module sera jugé.",
-  "Ce qui coince devant la presse n'est écrit nulle part."
+  "Pensez à ce que vous ne trouverez dans aucun document."
 ];
 
 /* ---------- État ---------- */
@@ -494,7 +494,7 @@ function accueil() {
   });
   montrer(el("div", { class: "accueil" },
     el("h1", { text: "L'expert en face" }),
-    el("p", { class: "chapeau", text: "Neuf experts vont vous parler. Ensemble, trouvez à chaque fois la question qui les fait raconter ce qu'ils font vraiment." }),
+    el("p", { class: "chapeau", text: "Neuf experts vont vous parler. Ensemble, trouvez à chaque fois la question qui les fait raconter leur travail." }),
     galerie, mode,
     el("div", { class: "manches" },
       el("button", { class: "manche-choix", type: "button", onclick: () => presenter(1) }, svg("bruno"),
@@ -520,7 +520,7 @@ function presenter(m) {
   } else {
     gauche = el("div", { class: "troupe" }); MANCHE2.tours.forEach(t => gauche.append(svg(t.expert.perso)));
     texte = el("div", {},
-      el("div", { class: "nom", text: "Huit experts qui ne se livrent pas" }), el("div", { class: "metier", text: "Huit métiers, de la maison de retraite au quai de livraison" }),
+      el("div", { class: "nom", text: "Huit experts qui ne se livrent pas" }), el("div", { class: "metier", text: "Soin, logistique, boulangerie, réseau, banque, RH, transport, comptabilité" }),
       el("p", { class: "txt", text: "Certains font un cours, d'autres récitent la procédure, répondent « ça dépend » ou parlent en sigles." }),
       el("p", { class: "txt", text: "Trouvez la relance qui les fait raconter. Chaque expert qui raconte vous laisse une pépite pour votre module." }));
   }
@@ -652,7 +652,7 @@ function feedback(i) {
   }
   const etat = {
     juste: manche.num === 1 ? p + " vous donne ce qu'il vous fallait." : p + " se met à raconter.",
-    partiel: p + " répond, mais il vous manque encore l'essentiel.",
+    partiel: p + " vous apprend quelque chose, mais pas ce qui manque à votre fiche.",
     faux: manche.num === 1 ? "Cette question ne vous avance pas." : p + " ne se livre pas."
   }[v];
 
@@ -706,13 +706,13 @@ function bilan() {
     visage = svg("bruno", parti ? "fache" : ok >= 4 ? "content" : "neutre");
     etat = (parti ? "Bruno est parti avant la fin. " : "") + "Votre fiche de cadrage compte " + ok + (ok > 1 ? " cases" : " case") + " sur 5.";
     expl = ok === 5
-      ? "Vous savez ce que Bruno attend vraiment, et vous avez un rendez-vous pour voir le geste. " + (premier === 5 ? "Tout a été trouvé du premier coup." : premier + " case" + (premier > 1 ? "s ont" : " a") + " été trouvée" + (premier > 1 ? "s" : "") + " du premier coup.")
-      : "Chaque case vide est une question que Bruno n'a pas entendue. Sans elle, le module risque de répondre à sa demande sans régler le problème de l'atelier.";
-    echap = "Avec votre expert, envoyez le jour même un message court : le problème, l'objectif, qui jugera, vos alertes. La fiche vierge vous aide à préparer le rendez-vous.";
+      ? "Vous savez quel problème le module doit régler, et vous avez un rendez-vous pour voir le geste. " + (premier === 5 ? "Vous avez tout trouvé du premier coup." : premier === 0 ? "Aucune case trouvée du premier coup : l'échange a servi." : "Vous en avez trouvé " + premier + " du premier coup.")
+      : "Chaque case vide est une question que Bruno n'a pas entendue. Tant qu'elle reste sans réponse, vous construisez le module à l'aveugle.";
+    echap = "Après votre rendez-vous, envoyez à l'expert le jour même un message court : le problème, l'objectif, qui jugera, vos alertes. La fiche vierge vous aide à préparer le rendez-vous.";
   } else {
     visage = el("div", { class: "troupe" }); MANCHE2.tours.forEach((t, k) => visage.append(svg(t.expert.perso, resultats[k] && resultats[k].ok ? "raconte" : "ferme")));
     etat = ok + (ok > 1 ? " experts sur 8 se sont mis" : " expert sur 8 s'est mis") + " à raconter" + (premier ? ", dont " + premier + " du premier coup." : ".");
-    expl = "Un expert qui fait un cours répond simplement à la question posée. Pour qu'il raconte ce qu'il fait vraiment, il faut une autre relance.";
+    expl = "Un expert qui ne se livre pas répond à la question qu'on lui pose. Pour qu'il raconte son travail, changez de question.";
     echap = "Gardez le tableau des relances sous les yeux pendant votre entretien.";
   }
   const blocs = el("div", { class: "mot" }, el("h1", { text: etat }), el("p", { class: "expl", text: expl }), el("div", { class: "rebond juste" }, echap));
