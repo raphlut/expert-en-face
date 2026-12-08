@@ -708,7 +708,7 @@ function bilan() {
     expl = ok === 5
       ? "Vous savez quel problème le module doit régler, et vous avez un rendez-vous pour voir le geste. " + (premier === 5 ? "Vous avez tout trouvé du premier coup." : premier === 0 ? "Aucune case trouvée du premier coup : l'échange a servi." : "Vous en avez trouvé " + premier + " du premier coup.")
       : "Chaque case vide est une question que Bruno n'a pas entendue. Tant qu'elle reste sans réponse, vous construisez le module à l'aveugle.";
-    echap = "Après votre rendez-vous, envoyez à l'expert le jour même un message court : le problème, l'objectif, qui jugera, vos alertes. La fiche vierge vous aide à préparer le rendez-vous.";
+    echap = "Après l'entretien, envoyez à l'expert le jour même un message court : le problème, l'objectif, qui jugera, vos alertes. Pour préparer l'entretien, la fiche vierge est à l'écran suivant.";
   } else {
     visage = el("div", { class: "troupe" }); MANCHE2.tours.forEach((t, k) => visage.append(svg(t.expert.perso, resultats[k] && resultats[k].ok ? "raconte" : "ferme")));
     etat = ok + (ok > 1 ? " experts sur 8 se sont mis" : " expert sur 8 s'est mis") + " à raconter" + (premier ? ", dont " + premier + " du premier coup." : ".");
