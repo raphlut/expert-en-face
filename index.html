@@ -451,6 +451,12 @@ async function participant(code) {
   let monVote = null, voteEnCours = "", dernier = null;
   const rendre = e => {
     if (!e) { zone.replaceChildren(el("p", { class: "tel-msg", text: "Cette salle n'existe pas ou elle est fermée. Vérifiez le code avec votre formateur." })); return; }
+    if (e.phase === "echange") {
+      const qui = e.expert || "l'expert";
+      zone.replaceChildren(el("p", { class: "tel-msg", text: "Les votes sont partagés." }),
+        el("p", { class: "tel-note", text: monVote !== null ? "Vous avez voté " + LETTRES[monVote] + " : dites en une phrase ce que votre question fera dire à " + qui + "." : "Écoutez ce que chacun attend de sa question. Vous revoterez ensuite." }));
+      return;
+    }
     if (e.phase !== "vote") {
       const msg = e.mode === "chat" ? "Le vote se fait maintenant dans le chat. Regardez l'écran partagé." : "Regardez l'écran partagé.";
       zone.replaceChildren(...[el("p", { class: "tel-msg", text: msg }), monVote !== null ? el("p", { class: "tel-note", text: "Votre vote : " + LETTRES[monVote] }) : null].filter(Boolean));
@@ -503,6 +509,11 @@ const PROFILS = [
 const MANCHE0 = { titre: "Manche 0 · Vos experts", tours: [null] };
 const ORDRE2 = MANCHE2.tours.slice();
 let suiteSalle = null, profilsVotes = null;
+const DOMAINES = { helene: "soin", mehdi: "logistique", sylvie: "boulangerie", julien: "réseau", patrick: "banque", nathalie: "RH", aurelie: "transport", bertrand: "comptabilité" };
+const EN_LETTRES = { 2: "Deux", 4: "Quatre", 6: "Six", 8: "Huit" };
+const MANIERES = { cours: "font un cours", procedure: "récitent la procédure", depend: "répondent « ça dépend »", sigles: "parlent en sigles" };
+const nbExperts = () => MANCHE2.tours.length;
+const lienJeu = () => location.origin + location.pathname;
 
 /* ---------- État ---------- */
 const LETTRES = ["A", "B", "C", "D"];
@@ -585,11 +596,14 @@ function presenter(m) {
   } else {
     gauche = el("div", { class: "troupe" }); MANCHE2.tours.forEach(t => gauche.append(svg(t.expert.perso)));
     texte = el("div", {},
-      el("div", { class: "nom", text: "Huit experts qui ne se livrent pas" }), el("div", { class: "metier", text: "Soin, logistique, boulangerie, réseau, banque, RH, transport, comptabilité" }),
-      el("p", { class: "txt", text: "Certains font un cours, d'autres récitent la procédure, répondent « ça dépend » ou parlent en sigles." }),
+      el("div", { class: "nom", text: (EN_LETTRES[nbExperts()] || nbExperts()) + " experts qui ne se livrent pas" }), el("div", { class: "metier", text: (d => d.charAt(0).toUpperCase() + d.slice(1))(MANCHE2.tours.map(t => DOMAINES[t.expert.perso]).join(", ")) }),
+      el("p", { class: "txt", text: (ty => ty.length === 2 ? "Certains " + MANIERES[ty[0]] + ", d'autres " + MANIERES[ty[1]] + "." : "Certains font un cours, d'autres récitent la procédure, répondent « ça dépend » ou parlent en sigles.")([...new Set(MANCHE2.tours.map(t => t.type))]) }),
       el("p", { class: "txt", text: "Trouvez la relance qui les fait raconter. Chaque expert qui raconte vous laisse une pépite pour votre module." }));
   }
-  if (m === 2 && profilsVotes) texte.append(el("p", { class: "txt", text: "Vous commencez par les experts que vous croisez le plus souvent." }));
+  if (m === 2 && profilsVotes) {
+    texte.append(el("p", { class: "txt", text: "Vous jouez avec les experts que vous croisez le plus souvent." }));
+    if (nbExperts() < ORDRE2.length && /^https?:/.test(location.protocol)) texte.append(el("p", { class: "txt", text: "Les " + (EN_LETTRES[ORDRE2.length - nbExperts()] || ORDRE2.length - nbExperts()).toLowerCase() + " autres se jouent seul, après la séance, à l'adresse " + lienJeu() }));
+  }
   if (tel) texte.append(el("p", { class: "txt", text: "À chaque question, chacun vote sur son téléphone. Si les votes sont partagés, vous échangez, puis vous revotez." }));
   else if (groupe) texte.append(el("p", { class: "txt", text: "À chaque question, tout le monde vote dans le chat au même signal. Si les votes sont partagés, vous échangez jusqu'à vous mettre d'accord." }));
   texte.append(el("div", { class: "actions" }, el("button", { class: "btn", type: "button", text: "Commencer", onclick: () => { essais = []; if (tel && !Salle.code) { suiteSalle = parole; ecranSalle(); } else parole(); } })));
@@ -667,6 +681,7 @@ function apresVote() {
 function echanger(comptes) {
   const t = manche.tours[numTour], ex = expertDu(t);
   if (tel) {
+    if (Salle.code) Salle.etat({ phase: "echange", expert: prenom(ex) });
     montrer(el("span", { class: "temps", text: "Temps 2 · L'échange" }),
       teteVote(t, ex, "Vous n'êtes pas d'accord : tant mieux"),
       el("div", { class: "echange" },
@@ -751,7 +766,7 @@ function feedback(i) {
     const n = MANCHE2.tours.filter((_, k) => ok(k)).length;
     const g = el("div", { class: "pepites", "aria-hidden": "true" });
     MANCHE2.tours.forEach((tt, k) => g.append(el("div", { class: "pep" + (ok(k) ? " ok" : ""), html: portrait(PERSOS[tt.expert.perso], ok(k) ? "raconte" : "neutre") })));
-    collectif.append(el("span", { text: "Pépites : " + n + " sur 8" }), g);
+    collectif.append(el("span", { text: "Pépites : " + n + " sur " + nbExperts() }), g);
   }
 
   const droite = el("div", {}, blocs);
@@ -777,7 +792,7 @@ function bilan() {
     echap = "L'écran suivant range ces informations dans un outil à réutiliser avec vos propres experts : la fiche de cadrage.";
   } else {
     visage = el("div", { class: "troupe" }); MANCHE2.tours.forEach((t, k) => visage.append(svg(t.expert.perso, resultats[k] && resultats[k].ok ? "raconte" : "ferme")));
-    etat = ok + (ok > 1 ? " experts sur 8 se sont mis" : " expert sur 8 s'est mis") + " à raconter" + (premier ? ", dont " + premier + " du premier coup." : ".");
+    etat = ok + (ok > 1 ? " experts sur " + nbExperts() + " se sont mis" : " expert sur " + nbExperts() + " s'est mis") + " à raconter" + (premier ? ", dont " + premier + " du premier coup." : ".");
     expl = "Un expert qui ne se livre pas répond à la question qu'on lui pose. Pour qu'il raconte son travail, changez de question.";
     echap = "Gardez le tableau des relances sous les yeux pendant votre entretien.";
   }
@@ -908,10 +923,14 @@ function revelerVotes(n) {
       el("div", { class: "actions" }, el("button", { class: "btn", type: "button", text: "Relancer le vote", onclick: voteTel })));
     return;
   }
-  if (lettres.length > 1) { echanger(n); return; }
-  const i = lettres[0];
-  montrer(el("span", { class: "temps", text: "Temps 1 · Le vote" }), teteVote(t, ex, "Tout le monde est d'accord"), listeOptions(t, false, n),
-    el("div", { class: "actions" }, el("button", { class: "btn", type: "button", text: "Voir la réponse de " + prenom(ex), onclick: () => reponse(i) })));
+  const max = Math.max(...n);
+  if (max / total < 0.75) { echanger(n); return; }
+  const i = n.indexOf(max);
+  const titre = lettres.length === 1 ? "Tout le monde est d'accord" : max + " votes sur " + total + " pour la réponse " + LETTRES[i];
+  const boutons = [el("button", { class: "btn", type: "button", text: "Voir la réponse de " + prenom(ex), onclick: () => reponse(i) })];
+  if (lettres.length > 1) boutons.push(el("button", { class: "btn btn-second", type: "button", text: "Échanger quand même", onclick: () => echanger(n) }));
+  montrer(el("span", { class: "temps", text: "Temps 1 · Le vote" }), teteVote(t, ex, titre), listeOptions(t, false, n),
+    el("div", { class: "actions" }, ...boutons));
 }
 
 /* ---------- Manche 0 : vos experts ---------- */
@@ -986,18 +1005,22 @@ function resultat0(scores, montrerVotes) {
   }
   profilsVotes = scores;
   const rang = type => scores[PROFILS.findIndex(p => p.type === type)];
-  MANCHE2.tours = ORDRE2.slice().sort((a, b) => rang(b.type) - rang(a.type));
   const max = Math.max(...scores);
   const tops = PROFILS.filter((_, k) => scores[k] === max);
   let titre, expl;
   if (tops.length === PROFILS.length) {
     titre = "Vos votes se partagent entre les quatre profils.";
-    expl = "La manche 2 garde son ordre de départ.";
+    expl = "La manche 2 garde ses huit experts.";
     profilsVotes = null;
+    MANCHE2.tours = ORDRE2.slice();
   } else {
-    titre = "Vous croisez surtout " + listeEt(tops.map(p => "« " + p.titre + " »")) + ".";
-    const premiers = MANCHE2.tours.filter(t => tops.some(p => p.type === t.type)).map(t => prenom(t.expert));
-    expl = "Dans la manche 2, vous commencez par " + listeEt(premiers) + ".";
+    /* Les deux profils en tête ; à égalité pour la deuxième place, l'ordre des profils départage */
+    const ordre = PROFILS.map((p, k) => k).sort((a, b) => scores[b] - scores[a]);
+    const garde = ordre.slice(0, 2).map(k => PROFILS[k].type);
+    const departage = scores[ordre[1]] === scores[ordre[2]];
+    MANCHE2.tours = ORDRE2.filter(t => garde.includes(t.type)).sort((a, b) => rang(b.type) - rang(a.type));
+    titre = "Vous croisez surtout " + listeEt(tops.map(p => p.titre.charAt(0).toLowerCase() + p.titre.slice(1))) + ".";
+    expl = "Dans la manche 2, vous jouez avec " + listeEt(MANCHE2.tours.map(t => prenom(t.expert))) + "." + (departage ? " À égalité de voix, l'ordre du jeu a choisi." : "");
   }
   const blocs = el("div", { class: "mot" }, el("h1", { text: titre }), el("p", { class: "expl", text: expl }));
   if (groupe) blocs.append(el("div", { class: "rebond juste" }, "Avant de continuer, une personne raconte en une phrase le dernier expert " + (tops.length === 1 ? "de ce profil" : tops.length === PROFILS.length ? "difficile à faire parler" : "de l'un de ces profils") + " qu'elle a croisé."));
